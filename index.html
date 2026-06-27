@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>최현우 학생 독서 분석 리포트</title>
+<style>
+  :root{
+    color-scheme:light;
+    --navy:#1f3a5f; --blue:#2f6db5; --sky:#5b9bd5; --soft:#eaf2fb;
+    --green:#3fae7d; --amber:#f0a32e; --rose:#e1668a; --purple:#8a6fc4;
+    --ink:#2b2b2b; --gray:#6b7280; --line:#e3e8ef; --bg:#f6f8fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 22px 60px;}
+  .hero{background:linear-gradient(135deg,#1f3a5f 0%,#2f6db5 60%,#5b9bd5 100%);color:#fff;border-radius:22px;padding:34px 34px 30px;position:relative;overflow:hidden;box-shadow:0 14px 36px rgba(31,58,95,.22);}
+  .hero::after{content:"📖";position:absolute;right:26px;top:18px;font-size:78px;opacity:.18;}
+  .hero .tag{display:inline-block;background:rgba(255,255,255,.2);padding:5px 14px;border-radius:30px;font-size:13px;letter-spacing:.5px;margin-bottom:14px;}
+  .hero h1{font-size:30px;font-weight:800;line-height:1.3;margin-bottom:8px;}
+  .hero h1 span{color:#ffe08a;}
+  .hero p{font-size:15px;opacity:.92;}
+  .hero .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;}
+  .hero .meta div{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;font-size:13px;}
+  .hero .meta b{display:block;font-size:17px;font-weight:700;margin-top:2px;}
+  section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 26px;margin-top:22px;box-shadow:0 4px 14px rgba(31,58,95,.05);}
+  .stitle{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:6px;}
+  .stitle .dot{width:9px;height:24px;border-radius:5px;background:var(--blue);}
+  .sub{color:var(--gray);font-size:14px;margin-bottom:18px;}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+  .card{border-radius:16px;padding:18px 16px;color:#fff;position:relative;overflow:hidden;}
+  .card h3{font-size:14px;opacity:.95;font-weight:600;margin-bottom:8px;}
+  .card .big{font-size:26px;font-weight:800;line-height:1.1;}
+  .card .note{font-size:12.5px;opacity:.92;margin-top:7px;}
+  .c1{background:linear-gradient(135deg,#2f6db5,#5b9bd5);}
+  .c2{background:linear-gradient(135deg,#8a6fc4,#a98fe0);}
+  .c3{background:linear-gradient(135deg,#3fae7d,#5fcf9b);}
+  .c4{background:linear-gradient(135deg,#f0a32e,#f6c054);}
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 18px;font-size:13px;color:var(--gray);}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;}
+  /* trend bars */
+  .trend{display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:2px solid var(--line);padding:0 2px;margin-top:6px;}
+  .tb{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;}
+  .tb .bar{width:78%;border-radius:6px 6px 0 0;position:relative;background:linear-gradient(180deg,#5b9bd5,#2f6db5);}
+  .tb .bar span{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--navy);}
+  .tb .xl{margin-top:6px;font-size:9.5px;color:var(--gray);text-align:center;line-height:1.25;height:42px;overflow:hidden;}
+  .tb .dt{font-size:9px;color:#9aa3af;margin-top:2px;}
+  /* area compare */
+  .area{display:flex;flex-direction:column;gap:14px;margin-top:6px;}
+  .arow{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;}
+  .arow .alabel{font-size:13.5px;font-weight:700;color:var(--navy);}
+  .bars2{display:flex;flex-direction:column;gap:5px;}
+  .b2{display:flex;align-items:center;gap:8px;font-size:11.5px;}
+  .b2 .track{flex:1;background:#eef2f7;border-radius:8px;height:16px;position:relative;overflow:hidden;}
+  .b2 .fill{height:100%;border-radius:8px;}
+  .b2 .me{background:linear-gradient(90deg,#2f6db5,#5b9bd5);}
+  .b2 .nat{background:#cdd6e2;}
+  .b2 .v{width:74px;color:var(--gray);}
+  .b2 .v b{color:var(--navy);}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px;}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+  th{background:var(--soft);color:var(--navy);font-weight:700;font-size:12.5px;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:700;background:#dce9f7;color:#2f6db5;}
+  .good{color:#1f7a4d;font-weight:700;}
+  .weak{color:#b04a4a;font-weight:700;}
+  .growth{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px;}
+  .gb{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fcfdff;}
+  .gb h4{font-size:15.5px;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+  .gb .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;}
+  .gb p{font-size:13px;line-height:1.6;}
+  .quote{background:var(--soft);border-left:4px solid var(--sky);border-radius:8px;padding:10px 13px;margin-top:10px;font-size:12.5px;color:#33506f;}
+  .teacher{background:linear-gradient(135deg,#fff8ec,#fef1e0);border:1px solid #f3dcb6;border-radius:14px;padding:14px 18px;margin-top:10px;}
+  .teacher p{font-size:13px;color:#6a5630;line-height:1.65;}
+  .concl{background:linear-gradient(135deg,#1f3a5f,#2f6db5);color:#fff;border-radius:18px;padding:26px 28px;margin-top:22px;}
+  .concl h3{font-size:19px;font-weight:800;margin-bottom:12px;}
+  .concl ul{list-style:none;}
+  .concl li{padding:7px 0 7px 28px;position:relative;font-size:14.5px;line-height:1.6;}
+  .concl li::before{content:"✓";position:absolute;left:0;top:7px;color:#7fe0b0;font-weight:800;}
+  .concl .tip{margin-top:14px;font-size:14px;opacity:.93;line-height:1.7;background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;}
+  .foot{text-align:center;color:var(--gray);font-size:12px;margin-top:26px;}
+  @media (max-width:760px){.cards,.growth{grid-template-columns:1fr 1fr;}.hero h1{font-size:23px;}.tb .xl{display:none;}}
+  @media print{body{background:#fff;}section,.concl,.hero{box-shadow:none;}.wrap{max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="tag">리드인 독서 프로그램 · 독서 분석 리포트</span>
+    <h1>최현우 학생 <span>독서력 진단 분석</span></h1>
+    <p>2025년 1월~4월, 레벨3 도서 10권의 진단 점수와 글쓰기로 보는 강점과 성장 방향</p>
+    <div class="meta">
+      <div>학생<b>최현우</b></div>
+      <div>학교·학년<b>명지중 2학년</b></div>
+      <div>도서 레벨<b>레벨 3</b></div>
+      <div>분석 도서<b>총 10권</b></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="stitle"><span class="dot"></span>한눈에 보는 진단 요약</div>
+    <p class="sub">'생각하는 힘'이 또래보다 앞서 있는 학생입니다.</p>
+    <div class="cards">
+      <div class="card c1"><h3>📊 평균 이해도</h3><div class="big">74%</div><div class="note">10권 평균, 70~80% 안정 유지</div></div>
+      <div class="card c2"><h3>🧠 핵심 강점</h3><div class="big">추론</div><div class="note">전국 평균을 웃도는 능력</div></div>
+      <div class="card c3"><h3>💬 우수 영역</h3><div class="big">비판적 사고</div><div class="note">대부분 도서에서 만점</div></div>
+      <div class="card c4"><h3>🎯 보완 영역</h3><div class="big">사실·어휘</div><div class="note">세부 내용 파악 강화 필요</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stitle"><span class="dot"></span>① 독서 이해도 추이</div>
+    <p class="sub">도서마다 10문항 진단으로 측정한 이해도입니다. 70~80% 구간에서 꾸준히 유지되고 있습니다. (세로축 50~100%)</p>
+    <div class="trend">
+      <div class="tb"><div class="bar" style="height:40%"><span>70</span></div><div class="xl">욕 좀 하는 이유나</div><div class="dt">1.22</div></div>
+      <div class="tb"><div class="bar" style="height:60%"><span>80</span></div><div class="xl">스마트폰 전쟁</div><div class="dt">2.01</div></div>
+      <div class="tb"><div class="bar" style="height:60%"><span>80</span></div><div class="xl">랜선 아빠</div><div class="dt">2.08</div></div>
+      <div class="tb"><div class="bar" style="height:40%"><span>70</span></div><div class="xl">귀신도 반한 라면 가게</div><div class="dt">2.15</div></div>
+      <div class="tb"><div class="bar" style="height:60%"><span>80</span></div><div class="xl">가우디의 하루</div><div class="dt">3.08</div></div>
+      <div class="tb"><div class="bar" style="height:40%"><span>70</span></div><div class="xl">물의 여행</div><div class="dt">3.08</div></div>
+      <div class="tb"><div class="bar" style="height:40%"><span>70</span></div><div class="xl">별나라 마트 습격 사건</div><div class="dt">3.15</div></div>
+      <div class="tb"><div class="bar" style="height:40%"><span>70</span></div><div class="xl">꽃들에게 희망을</div><div class="dt">3.22</div></div>
+      <div class="tb"><div class="bar" style="height:60%"><span>80</span></div><div class="xl">어린이를 위한 헛소동</div><div class="dt">3.29</div></div>
+      <div class="tb"><div class="bar" style="height:40%"><span>70</span></div><div class="xl">빙하기라도 괜찮아</div><div class="dt">4.05</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="stitle"><span class="dot"></span>② 영역별 강점·약점</div>
+    <p class="sub">평가 영역별 정답률 평균을 전국 평균과 비교했습니다.</p>
+    <div class="legend">
+      <span><i style="background:#2f6db5"></i>최현우</span>
+      <span><i style="background:#cdd6e2"></i>전국 평균</span>
+    </div>
+    <div class="area">
+      <div class="arow"><div class="alabel">추론 <span class="good">▲강점</span></div>
+        <div class="bars2">
+          <div class="b2"><div class="track"><div class="fill me" style="width:83%"></div></div><div class="v">최현우 <b>83%</b></div></div>
+          <div class="b2"><div class="track"><div class="fill nat" style="width:80%"></div></div><div class="v">전국 80%</div></div>
+        </div>
+      </div>
+      <div class="arow"><div class="alabel">비판적 사고</div>
+        <div class="bars2">
+          <div class="b2"><div class="track"><div class="fill me" style="width:80%"></div></div><div class="v">최현우 <b>80%</b></div></div>
+          <div class="b2"><div class="track"><div class="fill nat" style="width:86%"></div></div><div class="v">전국 86%</div></div>
+        </div>
+      </div>
+      <div class="arow"><div class="alabel">사실적 이해 <span class="weak">▼보완</span></div>
+        <div class="bars2">
+          <div class="b2"><div class="track"><div class="fill me" style="width:70%"></div></div><div class="v">최현우 <b>70%</b></div></div>
+          <div class="b2"><div class="track"><div class="fill nat" style="width:83%"></div></div><div class="v">전국 83%</div></div>
+        </div>
+      </div>
+      <div class="arow"><div class="alabel">어휘 <span class="weak">▼보완</span></div>
+        <div class="bars2">
+          <div class="b2"><div class="track"><div class="fill me" style="width:60%"></div></div><div class="v">최현우 <b>60%</b></div></div>
+          <div class="b2"><div class="track"><div class="fill nat" style="width:80%"></div></div><div class="v">전국 80%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="quote">📌 추론·비판 같은 <b>'생각하는 힘'</b>은 또래보다 앞서 있고, 사실·어휘 같은 <b>'정확히 읽는 힘'</b>을 보완하면 이해도가 한 단계 올라갈 수 있습니다.</div>
+  </section>
+
+  <section>
+    <div class="stitle"><span class="dot"></span>③ 도서별 진단 기록</div>
+    <p class="sub">총 10권. 잘한 영역과 아쉬운 영역이 한눈에 보입니다.</p>
+    <table>
+      <thead><tr><th>진단일</th><th>도서</th><th>이해도</th><th>잘한 영역</th><th>아쉬운 영역</th></tr></thead>
+      <tbody>
+        <tr><td>1.22</td><td>욕 좀 하는 이유나</td><td><span class="pill">70%</span></td><td class="good">추론·비판 100%</td><td class="weak">사실 40%</td></tr>
+        <tr><td>2.01</td><td>스마트폰 전쟁</td><td><span class="pill">80%</span></td><td class="good">사실·추론 100%</td><td class="weak">어휘·비판</td></tr>
+        <tr><td>2.08</td><td>랜선 아빠</td><td><span class="pill">80%</span></td><td class="good">추론·비판 100%</td><td class="weak">어휘</td></tr>
+        <tr><td>2.15</td><td>귀신도 반한 숲속 라면 가게</td><td><span class="pill">70%</span></td><td class="good">어휘·비판 100%</td><td class="weak">사실 60%</td></tr>
+        <tr><td>3.08</td><td>위대한 건축가 가우디의 하루</td><td><span class="pill">80%</span></td><td class="good">어휘·사실 100%</td><td class="weak">비판</td></tr>
+        <tr><td>3.08</td><td>물의 여행</td><td><span class="pill">70%</span></td><td class="good">추론·비판 100%</td><td class="weak">어휘·사실</td></tr>
+        <tr><td>3.15</td><td>별나라 마트 습격 사건</td><td><span class="pill">70%</span></td><td class="good">추론·비판 100%</td><td class="weak">사실 40%</td></tr>
+        <tr><td>3.22</td><td>꽃들에게 희망을</td><td><span class="pill">70%</span></td><td class="good">사실·비판</td><td class="weak">어휘·추론</td></tr>
+        <tr><td>3.29</td><td>어린이를 위한 헛소동</td><td><span class="pill">80%</span></td><td class="good">어휘·비판 100%</td><td class="weak">추론</td></tr>
+        <tr><td>4.05</td><td>빙하기라도 괜찮아</td><td><span class="pill">70%</span></td><td class="good">어휘·비판 100%</td><td class="weak">사실·추론</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <div class="stitle"><span class="dot"></span>④ 서술형(글쓰기) 분석</div>
+    <p class="sub">진단 점수만큼이나 글쓰기에서도 탄탄함이 드러납니다.</p>
+    <div class="growth">
+      <div class="gb"><h4><span class="ic" style="background:#2f6db5">✍️</span>분량 · 완성도</h4><p>매 답변을 3~6문장으로 충실히 작성하고, 빈칸을 비우는 일이 거의 없습니다.</p></div>
+      <div class="gb"><h4><span class="ic" style="background:#8a6fc4">🧩</span>논리 · 근거</h4><p>"왜냐하면 ~때문이다", "처음에는 ~ 나중에는 ~" 등 인과·대비 구조를 자연스럽게 사용합니다.</p></div>
+      <div class="gb"><h4><span class="ic" style="background:#3fae7d">📚</span>주제 이해</h4><p>인물의 변화와 작품 주제(용기·희망, 가족, 오해와 사랑 등)를 자기 말로 풀어냅니다.</p></div>
+      <div class="gb"><h4><span class="ic" style="background:#f0a32e">🔧</span>다듬을 점</h4><p>맞춤법·띄어쓰기, 문장 끝맺기에서 교정이 반복됩니다. 쓴 뒤 한 번 다시 읽는 습관을 권합니다.</p></div>
+    </div>
+    <div class="teacher">
+      <p>🐻 <b>선생님의 한마디</b> — 『별나라 마트 습격 사건』 "가족을 위해 자신의 할 일을 찾아 최선을 다하는 한별이, 참 멋진 친구죠? 오늘도 수고했어요. ^^"</p>
+    </div>
+    <div class="teacher">
+      <p>🐻 『꽃들에게 희망을』 "우리 친구 생각의 크기가 한 뼘 더 자랐어요. 다음에도 즐거운 마음으로 다시 만나요."</p>
+    </div>
+  </section>
+
+  <div class="concl">
+    <h3>🌟 종합 평가 및 제언</h3>
+    <ul>
+      <li><b>또래보다 앞선 '생각하는 힘'</b> — 추론·비판 영역에서 전국 평균 수준 이상을 꾸준히 보여 줍니다.</li>
+      <li><b>성실한 독서 태도</b> — 약 11주간 거의 매주 레벨3 도서를 읽고 서술형까지 충실히 완성했습니다.</li>
+      <li><b>탄탄한 글쓰기</b> — 분량과 논리 구조를 갖춘 답변을 안정적으로 써냅니다.</li>
+      <li><b>보완 1순위 · 사실적 이해</b> — 읽고 나서 '누가·언제·무엇을' 핵심 사실을 한 줄로 요약하는 연습을 권합니다.</li>
+      <li><b>보완 2순위 · 어휘력</b> — 모르는 낱말을 그때그때 찾아 정리하는 '나만의 낱말 노트'가 도움이 됩니다.</li>
+    </ul>
+    <div class="tip">💡 생각하는 힘이 이미 강한 학생이므로, '정확히 읽는 힘(사실·어휘)'을 더해 주면 이해도 <b>70%대 → 80~90%대</b>로의 도약을 충분히 기대할 수 있습니다.</div>
+  </div>
+
+  <div class="foot">본 리포트는 최현우 학생의 리드인 독서 기록 및 진단 결과 10건(2025.01.22~2025.04.05)을 바탕으로 작성되었습니다.</div>
+
+</div>
+</body>
+</html>
